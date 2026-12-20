@@ -166,15 +166,21 @@ void main(){
 
 // ---------- мои проекты ----------
 const PROJECTS = [
-  { tv: 'БРИТВА', name: 'Барбершоп «Бритва»', desc: 'Онлайн-запись: мастер, услуга, свободное время, подтверждение.', url: 'https://121kirillmorti.github.io/barber-booking-demo/' },
-  { tv: 'ОФИС\nМАРКЕТ', name: 'ОфисМаркет', desc: 'Магазин офисных товаров: каталог, фильтры, корзина, заказ.', url: 'https://121kirillmorti.github.io/office-shop-demo/' },
-  { tv: 'HALO', name: 'Halo Data', desc: 'Лендинг корпоративной платформы хранения данных с 3D-планетой.', url: 'https://121kirillmorti.github.io/halo-3d-demo/' },
-  { tv: 'HALO\nSTORE', name: 'Halo Store', desc: 'Магазин наушников в минималистичном стиле.', url: 'https://121kirillmorti.github.io/halo-store-demo/' },
-  { tv: 'ЯЧЕЙКА', name: 'Склад «Ячейка»', desc: 'Поиск товара по ячейке, лист сборки, приход и журнал движений.', url: 'https://121kirillmorti.github.io/sklad-cell-demo/' },
+  { tv: 'TETRIS\nYOU', name: 'Tetris You', desc: 'Тетрис для Android в стиле Material You: офлайн, RU/EN, без рекламы. Kotlin + Jetpack Compose.', url: 'https://github.com/121kirillmorti/tetris-you' },
+  { tv: 'JUST\nVIBRAIT', name: 'justvibrait', desc: 'Вибрация в такт музыке: приложение для Android с анализом баса по FFT и монитор для Windows.', url: 'https://github.com/121kirillmorti/justvibrait' },
+  { tv: 'STICK\nCOMMANDER', name: 'StickCommander', desc: 'Приложение для Android и прошивка для M5StickC Plus 2: меню, зеркало экрана, ИК-пульт, файлы, терминал.', url: 'https://github.com/121kirillmorti/stickcommander' },
+  { tv: 'M5WHEEL', name: 'm5wheel-ets2', desc: 'Гироруль из M5StickC Plus 2: BLE как Logitech G29, 1080°, программа для ПК и установщик прошивки.', url: 'https://github.com/121kirillmorti/m5wheel-ets2' },
+  { tv: 'КУБ', name: 'Куб', desc: 'Сайт-куб, который можно крутить мышкой: на гранях логотипы моих проектов.', url: 'https://121kirillmorti.github.io/ascii-reel/' },
+  { tv: 'CLASP', name: 'clasp', desc: 'Неофициальный Android-клиент BilimClass: расписание, предметы, аналитика. Kotlin + Compose.', url: 'https://github.com/121kirillmorti/clasp' },
+  { tv: 'КОПИЛКА', name: 'Open Piggy Bank', desc: 'Простая копилка для Android: Material You, напоминания, RU/EN.', url: 'https://github.com/121kirillmorti/open-piggy-bank' },
+  { tv: 'GHOST\nLIST', name: 'Ghost List', desc: 'Плагин exteraGram: скрывает выбранных людей из списка чатов, глушит сообщения, уведомления и звонки.', url: 'https://github.com/121kirillmorti/exteragram-ghost-list' },
+  { tv: 'VR\nMOUSE', name: 'vr-hand-mouse', desc: 'Трекинг руки 6DoF и курсор от датчика M5StickC на пальце для Linux (Hyprland/KDE).', url: 'https://github.com/121kirillmorti/vr-hand-mouse' },
+  { tv: 'FINGER\nPRINT', name: 'FingerprintIcon', desc: 'Xposed-модуль: свой значок отпечатка на экране блокировки с формами и анимациями Material 3 Expressive.', url: 'https://github.com/121kirillmorti/FingerprintIcon' },
+  { tv: 'OSU\nPAD', name: 'osu-touchpad', desc: 'Телефон как клавиши Z/X для osu!lazer: мост на Python для ПК и приложение для Android.', url: 'https://github.com/121kirillmorti/osu-touchpad' },
+  { tv: 'KETCHUNEZ', name: 'Ketchunez', desc: 'Сайт пиццерии и донерной Ketchunez в Актобе.', url: 'https://121kirillmorti.github.io/ketchunez-aktobe/' },
   { tv: 'ОРБИТА', name: 'Орбита', desc: 'Концепт соцсети геолокации: Земля вращается при прокрутке.', url: 'https://121kirillmorti.github.io/orbita/' },
-  { tv: 'МИРА', name: 'Мира', desc: 'ИИ-администратор для салонов: запись клиентов 24/7.', url: 'https://121kirillmorti.github.io/mira-ai-bot/' },
-  { tv: 'АУКЦИОН', name: 'Бот-аукцион автомобилей', desc: 'Telegram-бот: лоты, ставки, таймер, победитель.', url: 'https://github.com/121kirillmorti/auction-bot-demo' },
-  { tv: 'КЛУБ', name: 'Закрытый клуб', desc: 'Telegram-бот: доступ в приватный канал за Stars, авто-исключение по сроку.', url: 'https://t.me/closed_club_pass_bot' },
+  { tv: 'МАЯК', name: 'Маяк', desc: 'Бот-модератор школьных чатов в Telegram и питч-сайт с 3D-роем узлов.', url: 'https://121kirillmorti.github.io/majak/' },
+  { tv: 'SENTRA', name: 'SENTRA', desc: 'ИИ-учёт времени и анализ процессов по камерам: интерактивная 3D-презентация.', url: 'https://121kirillmorti.github.io/sentra/' },
 ];
 function pickProjects(n) {
   const a = PROJECTS.slice().sort(() => Math.random() - 0.5);
@@ -565,7 +571,7 @@ function goFullscreen(kind, list) {
       .to(tv.uniforms.uOn, { value: 1, duration: D(0.45), ease: 'expo.out' }, D(0.95));
   });
   countEl.textContent = '';
-  hint.textContent = kind === 'teto' ? 'Нажми или Esc, чтобы вернуться' : 'Нажми на экран или ссылку, чтобы открыть проект. Esc — назад';
+  hint.textContent = kind === 'teto' ? 'Нажми или Esc, чтобы вернуться' : 'Нажми на экран или карточку, чтобы открыть проект. Esc — назад';
   playEl.innerHTML = kind === 'teto' ? '<b>●</b> TETO' : '<b>●</b> ПРОЕКТЫ';
   if (kind !== 'teto') showProjects([...new Set(picks)]);
 }

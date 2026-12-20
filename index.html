@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap" rel="stylesheet">
 <style>
+/* шрифт CHETKIY: положить файл в fonts/ и вернуть @font-face */
 :root{--osd:#e9efff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#050812;color:var(--osd);font-family:'Tiny5',ui-monospace,monospace}
@@ -24,6 +25,15 @@ body.hovering canvas#scene{cursor:pointer}
 #snd:focus-visible{outline:2px solid #9fb6ff;outline-offset:2px}
 .scan{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,8,.7) 100%)}
+#proj{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(22px,env(safe-area-inset-bottom)) + 34px);width:min(94vw,980px);max-height:38vh;overflow:auto;display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;z-index:3;font-family:'Chetkiy','Tiny5',ui-monospace,monospace}
+#proj.on{display:grid}
+#proj a{display:block;padding:10px 12px;border:1px solid rgba(120,160,255,.35);background:rgba(4,10,32,.78);color:#e9efff;text-decoration:none;border-radius:6px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,border-color .2s,background .2s}
+#proj.on a{opacity:1;transform:none}
+#proj a:hover,#proj a:focus-visible{border-color:#8fb0ff;background:rgba(20,40,110,.85);outline:none}
+#proj b{display:block;font-size:18px;color:#9fc0ff;letter-spacing:.03em;margin-bottom:4px}
+#proj span{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.35;color:#c9d4f2}
+#proj i{display:block;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#6f8fd8;margin-top:6px;word-break:break-all}
+@media (max-width:600px){#proj{grid-template-columns:1fr;max-height:34vh;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 86px)}}
 @keyframes blink{50%{opacity:0}}
 #fail{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:24px;font-size:20px}
 @media (prefers-reduced-motion: reduce){#play b{animation:none}}
@@ -37,6 +47,7 @@ body.hovering canvas#scene{cursor:pointer}
 <div class="osd" id="tc">СП 00:00:00</div>
 <div class="osd" id="count"></div>
 <div class="osd" id="hint">Тяни, чтобы осмотреться. Нажми на несколько экранов подряд.</div>
+<div id="proj" aria-live="polite"></div>
 <button class="osd" id="snd" type="button" aria-pressed="false">ЗВУК: ВЫКЛ</button>
 <div id="fail">Браузер не поддерживает WebGL. Откройте страницу в Chrome, Safari или Firefox.</div>
 
@@ -153,6 +164,23 @@ void main(){
   gl_FragColor = vec4(col*inside, 1.0);
 }`;
 
+// ---------- мои проекты ----------
+const PROJECTS = [
+  { tv: 'БРИТВА', name: 'Барбершоп «Бритва»', desc: 'Онлайн-запись: мастер, услуга, свободное время, подтверждение.', url: 'https://121kirillmorti.github.io/barber-booking-demo/' },
+  { tv: 'ОФИС\nМАРКЕТ', name: 'ОфисМаркет', desc: 'Магазин офисных товаров: каталог, фильтры, корзина, заказ.', url: 'https://121kirillmorti.github.io/office-shop-demo/' },
+  { tv: 'HALO', name: 'Halo Data', desc: 'Лендинг корпоративной платформы хранения данных с 3D-планетой.', url: 'https://121kirillmorti.github.io/halo-3d-demo/' },
+  { tv: 'HALO\nSTORE', name: 'Halo Store', desc: 'Магазин наушников в минималистичном стиле.', url: 'https://121kirillmorti.github.io/halo-store-demo/' },
+  { tv: 'ЯЧЕЙКА', name: 'Склад «Ячейка»', desc: 'Поиск товара по ячейке, лист сборки, приход и журнал движений.', url: 'https://121kirillmorti.github.io/sklad-cell-demo/' },
+  { tv: 'ОРБИТА', name: 'Орбита', desc: 'Концепт соцсети геолокации: Земля вращается при прокрутке.', url: 'https://121kirillmorti.github.io/orbita/' },
+  { tv: 'МИРА', name: 'Мира', desc: 'ИИ-администратор для салонов: запись клиентов 24/7.', url: 'https://121kirillmorti.github.io/mira-ai-bot/' },
+  { tv: 'АУКЦИОН', name: 'Бот-аукцион автомобилей', desc: 'Telegram-бот: лоты, ставки, таймер, победитель.', url: 'https://github.com/121kirillmorti/auction-bot-demo' },
+  { tv: 'КЛУБ', name: 'Закрытый клуб', desc: 'Telegram-бот: доступ в приватный канал за Stars, авто-исключение по сроку.', url: 'https://t.me/closed_club_pass_bot' },
+];
+function pickProjects(n) {
+  const a = PROJECTS.slice().sort(() => Math.random() - 0.5);
+  return Array.from({ length: n }, (_, i) => a[i % a.length]);
+}
+
 // ---------- содержимое экранов ----------
 const PHRASES = ['КАНАЛ\n03','ВОСПР','ПАУЗА','НЕТ\nСИГНАЛА','ПЕРЕМОТКА','СТОП','ЗАПИСЬ','AV-1','ТРЕКИНГ','12:00','ДОБРЫЙ\nВЕЧЕР','КАССЕТА\n1994','ПОИСК…','КАНАЛ\n07','ВПЕРЁД','ЭФИР','ПРОГРАММА\nПЕРЕДАЧ','ТИШИНА','ПОМЕХИ','НЕ\nВЫКЛЮЧАЙ'];
 const ASCII = [
@@ -165,11 +193,6 @@ const ASCII = [
  ( o.o )
   > ^ <
  /     \\`,
-`  .-""""-.
- /  o  o  \\
-|    __    |
- \\  \\__/  /
-  '-....-'`,
 `   \\    /
     \\  /
  .---\\/---.
@@ -198,6 +221,7 @@ const TETO = `  @@@           @@@
  @@ @@         @@ @@
         TETO`;
 
+const SCREEN_FONT = 'Chetkiy, Tiny5, monospace';
 const CW = 256, CH = 192;
 function newCanvasTex() {
   const c = document.createElement('canvas'); c.width = CW; c.height = CH;
@@ -217,11 +241,11 @@ function drawText(tv, text, size0) {
   ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const lines = text.split('\n');
   let size = size0 || (lines.length > 1 ? 46 : 54);
-  ctx.font = `${size}px Tiny5, monospace`;
+  ctx.font = `${size}px ${SCREEN_FONT}`;
   const widest = Math.max(...lines.map(l => ctx.measureText(l).width));
-  if (widest > CW * 0.86) { size = Math.floor(size * CW * 0.86 / widest); ctx.font = `${size}px Tiny5, monospace`; }
+  if (widest > CW * 0.86) { size = Math.floor(size * CW * 0.86 / widest); ctx.font = `${size}px ${SCREEN_FONT}`; }
   lines.forEach((l, i) => ctx.fillText(l, CW / 2, CH / 2 + (i - (lines.length - 1) / 2) * size * 1.05));
-  ctx.font = '18px Tiny5, monospace'; ctx.textAlign = 'left';
+  ctx.font = `18px ${SCREEN_FONT}`; ctx.textAlign = 'left';
   ctx.fillText(`CH ${String(tv.ch).padStart(2, '0')}`, 14, 20);
   o.tex.needsUpdate = true;
 }
@@ -483,7 +507,11 @@ function unhover(tv) {
   if (tv.type === 3) drawIdle(tv);
 }
 function handleClick(x, y) {
-  if (fsMode) { exitFullscreen(); return; }
+  if (fsMode) {
+    const t = pick(x, y);
+    if (t && t.project && selection.includes(t)) { window.open(t.project.url, '_blank', 'noopener'); return; }
+    exitFullscreen(); return;
+  }
   const tv = pick(x, y);
   if (!tv) return;
   if (tv.isTeto) { tetoParty(); return; }
@@ -498,7 +526,7 @@ function selectTV(tv) {
   countEl.textContent = `ВЫБРАНО: ${selection.length}`;
   hint.textContent = selection.length < 2 ? 'Ещё один экран…' : 'Ещё или подожди секунду';
   clearTimeout(selTimer);
-  selTimer = selection.length >= 2 ? setTimeout(() => goFullscreen('ado'), 1200) : setTimeout(resetSelection, 4000);
+  selTimer = selection.length >= 2 ? setTimeout(() => goFullscreen('proj'), 1200) : setTimeout(resetSelection, 4000);
 }
 function resetSelection() {
   selection.forEach(tv => { tv.selected = false; drawIdle(tv); if (tv !== hovered) unhover(tv); });
@@ -510,19 +538,23 @@ function goFullscreen(kind, list) {
   if (list) selection = list;
   fsMode = true; setHover(null);
   const n = selection.length, aspect = innerWidth / innerHeight, dFS = 2.5;
-  const vh = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dFS, vw = vh * aspect;
+  const fullH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dFS, vw = fullH * aspect;
+  const reserve = kind === 'teto' ? 0 : (innerWidth < 600 ? 0.5 : 0.44);   // низ экрана под панель со ссылками
+  const vh = fullH * (1 - reserve), yOff = fullH * reserve / 2;
   let cols = Math.min(n, Math.max(1, Math.round(Math.sqrt(n * aspect / 1.25))));
   const rows = Math.ceil(n / cols), cw = vw / cols, ch = vh / rows;
   gsap.to(dim.material, { opacity: 0.94, duration: D(0.6) });
   sfx.powerOn();
   const q = camera.quaternion.clone();
+  const picks = kind === 'teto' ? [] : pickProjects(n);
   selection.forEach((tv, i) => {
     const r = Math.floor(i / cols), ci = i % cols, inRow = r === rows - 1 ? n - cols * (rows - 1) : cols;
     const s = Math.min(cw * 0.86 / tv.w, ch * 0.84 / tv.h);
-    const local = new THREE.Vector3((ci - (inRow - 1) / 2) * cw, ((rows - 1) / 2 - r) * ch, -dFS - tv.h * s * 0.3);
+    const local = new THREE.Vector3((ci - (inRow - 1) / 2) * cw, ((rows - 1) / 2 - r) * ch + yOff, -dFS - tv.h * s * 0.3);
     const target = camera.localToWorld(local.clone());
     gsap.killTweensOf([tv.group.position, tv.group.scale, tv.uniforms.uOn]);
-    if (kind === 'teto') drawAscii(tv, TETO); else drawText(tv, 'ado', Math.round(CH * 0.62));
+    tv.project = picks[i] || null;
+    if (kind === 'teto') drawAscii(tv, TETO); else drawText(tv, tv.project.tv, Math.round(CH * 0.42));
     tv.uniforms.uMode.value = kind === 'teto' ? 3 : 2; tv.uniforms.uOn.value = 0; tv.uniforms.uGlow.value = 1;
     const q0 = tv.group.quaternion.clone(), p = { t: 0 };
     const tl = gsap.timeline({ delay: D(i * 0.06) });
@@ -533,12 +565,22 @@ function goFullscreen(kind, list) {
       .to(tv.uniforms.uOn, { value: 1, duration: D(0.45), ease: 'expo.out' }, D(0.95));
   });
   countEl.textContent = '';
-  hint.textContent = 'Нажми или Esc, чтобы вернуться';
-  playEl.innerHTML = kind === 'teto' ? '<b>●</b> TETO' : '<b>●</b> ado';
+  hint.textContent = kind === 'teto' ? 'Нажми или Esc, чтобы вернуться' : 'Нажми на экран или ссылку, чтобы открыть проект. Esc — назад';
+  playEl.innerHTML = kind === 'teto' ? '<b>●</b> TETO' : '<b>●</b> ПРОЕКТЫ';
+  if (kind !== 'teto') showProjects([...new Set(picks)]);
 }
+const projEl = document.getElementById('proj');
+function esc(t) { return t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function showProjects(list) {
+  projEl.innerHTML = list.map((p, i) => `<a href="${p.url}" target="_blank" rel="noopener" style="transition-delay:${(0.9 + i * 0.12).toFixed(2)}s"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span><i>${esc(p.url.replace('https://', ''))}</i></a>`).join('');
+  projEl.classList.remove('on'); void projEl.offsetWidth; projEl.classList.add('on');
+}
+function hideProjects() { projEl.classList.remove('on'); }
+projEl.addEventListener('pointerdown', e => e.stopPropagation());
 function exitFullscreen() {
   if (!fsMode) return;
   sfx.powerOff();
+  hideProjects();
   gsap.to(dim.material, { opacity: 0, duration: D(0.6) });
   const list = selection; selection = [];
   list.forEach((tv, i) => {
@@ -609,7 +651,7 @@ addEventListener('resize', () => {
 });
 
 (async () => {
-  try { await Promise.race([document.fonts.load('48px Tiny5'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  try { await Promise.race([Promise.allSettled([document.fonts.load('48px Tiny5'), document.fonts.load('48px Chetkiy')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   tvs.forEach(drawIdle);
   tick();
   window.__ado = { tvs, selectTV, tetoParty, exitFullscreen, look, step(s) { let t = gsap.ticker.time; for (let i = 0; i < s * 30; i++) { t += 1 / 30; gsap.updateRoot(t); } composer.render(); }, get fs() { return fsMode; }, get snd() { return snd.on; } };
